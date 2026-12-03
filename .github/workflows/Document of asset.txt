@@ -1,0 +1,7 @@
+Name : S.SHANMUGANATHAN DME
+Dep  : ER&D
+date : 28.11.2026
+weak : Sat
+Subject : website creation for cadd expert and all so is was a trail vertion.
+          
+location : tep--- in cadd expert PC- (DESKTOP-U5RJNT4) local "D:/Nathan/web"

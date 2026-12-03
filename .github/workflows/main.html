@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CADD EXPERT | Engineering Solutions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #172033;
+    background: #fff;
+}
+
+/* HEADER */
+header {
+    height: 80px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 2px 12px #00000012;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #2f59e6;
+}
+
+.logo span {
+    color: #080808;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172033;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e53935;
+}
+
+.contact-btn {
+    background: #e53935;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    color: white;
+    background:
+    linear-gradient(90deg, #101e3c 15%, #101e3ccc 60%, #101e3c55),
+    url("asset/3278460.jpg") center/cover no-repeat,
+    #172554;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #ff7777;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e0e7ff;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #e53935;
+    color: white;
+    padding: 16px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.primary-btn:hover {
+    background: #bd2525;
+}
+
+/* COMMON SECTION */
+section {
+    padding: 85px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.about h2 {
+    font-size: 35px;
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.about p {
+    line-height: 1.9;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* COURSES */
+.courses {
+    background: #f4f7fb;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000d;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #00000020;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: #e53935;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SERVICES */
+.services {
+    background: #172554;
+    color: white;
+}
+
+.services .section-heading h2 {
+    color: white;
+}
+
+.services .section-heading p {
+    color: #cbd5e1;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-box {
+    border: 1px solid #475569;
+    padding: 30px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.service-box:hover {
+    background: #253a68;
+}
+
+.service-box h3 {
+    color: #ff7777;
+    margin-bottom: 15px;
+}
+
+.service-box p {
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+/* PROJECTS */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* CONTACT */
+.contact {
+    background: #f4f7fb;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #172554;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #64748b;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    background: #101e3c;
+    color: white;
+    padding: 35px 7%;
+    text-align: center;
+}
+
+footer p {
+    color: #cbd5e1;
+    line-height: 2;
+}
+
+/* MOBILE */
+@media(max-width: 900px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        width: 280px;
+        height: calc(100vh - 80px);
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+        gap: 25px;
+        transition: 0.4s;
+        box-shadow: 0 5px 15px #00000020;
+    }
+
+    nav.active {
+        right: 0;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .card-container,
+    .service-grid,
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .card-container,
+    .service-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">CADD <span>EXPERT</span></div>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#courses">Courses</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="contact-btn">Contact Us</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <small>WELCOME TO CADD EXPERT</small>
+
+        <h1>Engineering Design & CAD Training Solutions</h1>
+
+        <p>
+            Learn, Design and Innovate with professional
+            CAD training and engineering design solutions.
+            Build your engineering future with CADD EXPERT.
+        </p>
+
+        <a href="pdf.html" class="primary-btn">
+            Explore Our Courses →
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+        <img src="asset/LAPTOP.jpg" alt="Engineering Design">
+
+        <div>
+            <h2>About CADD EXPERT</h2>
+
+            <p>
+                CADD EXPERT provides engineering design,
+                CAD training and technical consultancy
+                services for students and professionals.
+            </p>
+
+            <p>
+                Our goal is to develop practical engineering
+                skills through industry-oriented training
+                and real-world design projects.
+            </p>
+
+            <a href="#contact" class="primary-btn">
+                Know More →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+    <div class="section-heading">
+        <h2>Our Training Courses</h2>
+        <p>Develop your engineering skills with professional software training.</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="asset/AutoCAD.jfif" alt="AutoCAD">
+            <div class="card-content">
+                <h3>CAD Software</h3>
+                <p>Learn Engineering, detailing and technical drawing.</p>
+                <a href="#contact">Explore Course →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="asset/IT.jpg" alt="SolidWorks">
+            <div class="card-content">
+                <h3>IT Courses</h3>
+                <p>Learn 3D modelling, assembly and engineering drawings.</p>
+                <a href="#contact">Explore Course →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="asset/BANK.jpg" alt="Revit">
+            <div class="card-content">
+                <h3>Financial Courses</h3>
+                <p>Learn BIM modelling and building design workflows.</p>
+                <a href="#contact">Explore Course →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="section-heading">
+        <h2>Our Engineering Services</h2>
+        <p>Professional solutions for engineering and design requirements.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-box">
+            <h3>3D Modelling</h3>
+            <p>Mechanical component modelling and product development.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>2D Drafting</h3>
+            <p>Technical drawings, layouts and manufacturing drawings.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>BIM Services</h3>
+            <p>Building information modelling and architectural design.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="section-heading">
+        <h2>Our Projects</h2>
+        <p>Explore our engineering design and modelling work.</p>
+    </div>
+
+    <div class="project-grid">
+        <img src="asset/project1.jpg" alt="Mechanical Project">
+        <img src="asset/project2.jpg" alt="CAD Project">
+        <img src="asset/project3.jpg" alt="Engineering Project">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Let's Build Your Engineering Future</h2>
+
+    <p>
+        Interested in CAD training or engineering design services?
+        Contact CADD EXPERT today.
+    </p>
+
+    <a href="enquiry.html" class="primary-btn">
+        Send an Enquiry →
+    </a>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <h2>CADD EXPERT</h2>
+    <p>Engineering Design | CAD Training | Technical Consultancy</p>
+    <p>© 2026 CADD EXPERT. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", function() {
+    navigation.classList.toggle("active");
+});
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", function() {
+        navigation.classList.remove("active");
+    });
+});
+</script>
+
+</body>
+</html>

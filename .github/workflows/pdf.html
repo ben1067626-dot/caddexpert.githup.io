@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CADD EXPERT-Preview</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* HEADER */
+header {
+    background: #c4daa7;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2f59e6;
+}
+
+.logo span {
+    color: #ef4444;
+}
+
+.header-text {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.title {
+    margin-bottom: 20px;
+}
+
+.title h1 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.title p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* TOOLBAR */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px 8px 0 0;
+}
+
+.document-name {
+    font-size: 14px;
+    color: #334155;
+}
+
+.toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar a,
+.toolbar button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.toolbar a:hover,
+.toolbar button:hover {
+    background: #e53935;
+}
+
+/* PDF VIEWER */
+.pdf-box {
+    width: 100%;
+    height: 750px;
+    background: #cbd5e1;
+    border: 1px solid #ddd;
+    position: relative;
+}
+
+.pdf-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* FOOTER */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    line-height: 1.8;
+}
+
+footer h3 {
+    margin-bottom: 5px;
+}
+
+/* FULLSCREEN */
+.pdf-box:fullscreen {
+    width: 100%;
+    height: 100%;
+    background: white;
+}
+
+.pdf-box:fullscreen iframe {
+    height: 100%;
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+
+    header {
+        padding: 18px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .container {
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    .toolbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .toolbar-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .toolbar a,
+    .toolbar button {
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    .pdf-box {
+        height: 600px;
+    }
+
+    footer {
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        CADD <span>EXPERT</span>
+    </div>
+
+    <div class="header-text">
+        PDF DOCUMENT VIEWER
+    </div>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="title">
+
+        <h1>PDF Preview</h1>
+
+        <p>
+            View your engineering documents and drawings locally.
+        </p>
+
+    </div>
+
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+
+        <div class="document-name">
+            <strong>Document:</strong>
+            Engineering Drawing.pdf
+        </div>
+
+        <div class="toolbar-actions">
+
+            <!-- REFRESH -->
+            <button type="button" onclick="reloadPDF()">
+                Refresh
+            </button>
+
+            <!-- DOWNLOAD -->
+            <a href="asset/Course.pdf"
+               download="Engineering Drawing.pdf">
+                Download PDF
+            </a>
+
+            <!-- FULLSCREEN -->
+            <button type="button" onclick="openPDF()">
+                Full Screen
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PDF VIEWER -->
+    <div class="pdf-box" id="pdfBox">
+
+        <iframe
+            id="pdfViewer"
+            src="asset/Course.pdf#toolbar=1&navpanes=1&view=FitH"
+            title="Engineering Drawing PDF">
+
+        </iframe>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>CADD EXPERT</h3>
+
+    <p>
+        Engineering Design | CAD Training | Consultancy
+    </p>
+
+    <p>
+        © 2026 CADD EXPERT. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// PDF FILE PATH
+const pdfPath = "asset/Course.pdf";
+
+// REFRESH PDF
+function reloadPDF() {
+
+    const viewer = document.getElementById("pdfViewer");
+
+    viewer.src = pdfPath + "#toolbar=1&navpanes=1&view=FitH";
+
+}
+
+
+// FULLSCREEN PDF
+function openPDF() {
+
+    const pdfBox = document.getElementById("pdfBox");
+
+    if (pdfBox.requestFullscreen) {
+
+        pdfBox.requestFullscreen();
+
+    } else if (pdfBox.webkitRequestFullscreen) {
+
+        pdfBox.webkitRequestFullscreen();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
